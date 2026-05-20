@@ -85,3 +85,304 @@ npx tsc --init
 Creates: tsconfig.json
 
 This is the HEART of TypeScript projects.
+
+
+## PART 3 — Understanding tsconfig.json Deeply
+
+This file controls:
+
+compilation
+strictness
+module system
+output folder
+aliases
+JSX support
+target JS version
+path resolution
+
+Example: 
+
+```
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "strict": true
+  }
+}
+```
+
+### MOST IMPORTANT OPTIONS
+---
+
+## 1. target
+
+```
+"target": "ES2022"
+```
+
+Defines: Which JavaScript version should TS generate?
+
+
+Example:
+
+TS:
+
+```
+const add = (a: number, b: number) => a + b;
+```
+
+If target is old ES5:
+```
+var add = function (a, b) {
+  return a + b;
+};
+```
+
+If modern target:
+```
+const add = (a, b) => a + b;
+```
+
+---
+
+## Common Targets
+
+```
+| Target | Meaning                 |
+| ------ | ----------------------- |
+| ES5    | old browsers            |
+| ES2015 | modern JS               |
+| ES2020 | async modern apps       |
+| ES2022 | recommended modern apps |
+```
+
+## 2. module
+
+VERY IMPORTANT.
+
+Controls module system.
+
+```
+"module": "NodeNext"
+```
+
+### Common Module Systems
+
+```
+| Module   | Used In         |
+| -------- | --------------- |
+| CommonJS | old Node.js     |
+| ESNext   | modern frontend |
+| NodeNext | modern Node.js  |
+| AMD      | old systems     |
+```
+
+### CommonJS
+
+Uses:
+```
+const fs = require("fs");
+
+module.exports = {}
+```
+
+### ES Modules
+
+Uses:
+```
+import fs from "fs";
+
+export default {}
+```
+
+Modern apps use ES Modules.
+
+
+### Recommended
+
+For Node.js:    
+```
+"module": "NodeNext"
+```
+
+For React/Vite:
+```
+"module": "ESNext"
+```
+
+## 3. rootDir
+```
+"rootDir": "./src"
+```
+
+Where TS source files exist.
+
+
+## 4. outDir
+```
+"outDir": "./dist"
+```
+
+Compiled JS output folder.
+
+Example:  src/index.ts
+
+becomes:  dist/index.js
+
+## 5. strict
+
+MOST IMPORTANT OPTION.
+```
+"strict": true
+```
+Enables:
+- strict null checks
+- safer typing
+- better reliability
+
+Professionals ALWAYS enable this.
+
+
+## 6. noImplicitAny
+```
+"noImplicitAny": true
+```
+
+Bad:
+```
+function add(a, b) {
+  return a + b;
+}
+```
+
+TS cannot infer properly.
+
+Good:
+```
+function add(a: number, b: number) {
+  return a + b;
+}
+```
+
+## 7. allowJs
+
+Allows JS + TS together.
+
+```
+"allowJs": true
+```
+
+Useful during migration.
+
+
+## 8. checkJs
+
+Type checks JS files too.
+```
+"checkJs": true
+```
+
+## 9. moduleResolution
+
+Controls how imports work.
+```
+"moduleResolution": "NodeNext"
+```
+
+Usually matches module.
+
+## 10. jsx
+
+For React
+```
+"jsx": "react-jsx"
+```
+
+Needed for TSX files.
+
+
+# PART 4 — Professional Project Structure
+
+## Node.js Backend Structure
+```
+project/
+│
+├── src/
+│   ├── controllers/
+│   ├── routes/
+│   ├── services/
+│   ├── utils/
+│   ├── types/
+│   └── index.ts
+│
+├── dist/
+├── package.json
+├── tsconfig.json
+└── .gitignore
+```
+
+## React Structure
+```
+src/
+├── components/
+├── hooks/
+├── pages/
+├── services/
+├── types/
+├── utils/
+└── main.tsx
+```
+
+## PART 5 — Running TypeScript
+
+## Compile
+```
+npx tsc
+```
+
+Generates JS.
+
+---
+
+## Watch Mode
+```
+npx tsc --watch
+```
+
+Auto recompiles.
+
+---
+
+## Run with Node
+
+```
+node dist/index.js
+```
+
+---
+
+## Development Setup (Professional)
+Install:
+
+```
+npm install -D ts-node-dev
+```
+
+Package.json:
+```
+{
+  "scripts": {
+    "dev": "ts-node-dev src/index.ts"
+  }
+}
+```
+
+Run:
+```
+npm run dev
+```
+
+Hot reloads TS backend.
