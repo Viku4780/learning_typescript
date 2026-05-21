@@ -386,3 +386,51 @@ npm run dev
 ```
 
 Hot reloads TS backend.
+
+---
+
+## Type Vs Interface
+The core difference is that interface is strictly for defining object shapes and can be extended, while type is a flexible alias for any kind of data (objects, primitives, unions, tuples).
+
+### 1. Extension Mechanics (How they merge)
+- interface uses extends: It uses object-oriented syntax to inherit properties.
+
+- type uses Intersections (&): It combines types together using the bitwise AND symbol.
+
+```
+// Interface extension
+interface Animal { name: string; }
+interface Bear extends Animal { honey: boolean; }
+
+// Type extension
+type AnimalType = { name: string; };
+type BearType = AnimalType & { honey: boolean; };
+```
+
+### 2. Declaration Merging (The biggest unique feature)
+- interface can be declared twice: If you define two interfaces with the same name, TypeScript automatically merges their properties together.
+
+- type cannot be duplicated: If you try to declare the same type name twice, TypeScript throws a compile error.
+
+```
+// This works perfectly with interfaces
+interface Window { title: string; }
+interface Window { id: number; } 
+// Window now has both 'title' and 'id'
+
+// This fails with types
+type User = { name: string; };
+type User = { id: number; }; // ❌ Error: Duplicate identifier 'User'
+```
+
+### 3. Scope of Capability
+- interface is locked to objects: It can only describe objects, classes, or functions.
+
+- type can describe anything: It can rename primitives, define unions (this OR that), tuples, and mapped types.
+
+```
+// Interfaces CANNOT do these:
+type ID = string | number;               // Union type
+type Point = [number, number];           // Tuple
+type Status = "success" | "error" | "idle"; // Literal union
+```
