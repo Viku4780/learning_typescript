@@ -768,3 +768,175 @@ You may need tools like:
 tsconfig-paths
 tsx
 bundlers
+
+
+## Declaration Files (.d.ts)
+
+### The Core Problem
+
+TypeScript needs to know:
+
+- function shapes
+- parameter types
+- return types
+- object structures
+
+But many libraries are written in JavaScript.
+
+Example:
+```
+npm install express
+```
+
+Express is mostly JS.
+
+JS has NO types.
+
+So TypeScript asks:
+
+"How do I know what express provides?"
+
+Answer:
+
+Declaration files
+
+
+### What is a Declaration File?
+File ending with:
+
+.d.ts
+
+Example:
+
+index.d.ts
+
+These files contain:
+# ONLY TYPE INFORMATION
+
+No actual logic.
+
+## Think of It Like Documentation for TypeScript
+
+Example:
+
+Real JS library:
+```
+function add(a, b) {
+  return a + b;
+}
+```
+
+Declaration file:
+```
+declare function add(a: number, b: number): number;
+```
+
+This teaches TypeScript:
+
+- parameters are numbers
+- return is number
+
+Important
+
+.d.ts files DO NOT RUN.
+
+They only help TypeScript understand code.
+
+
+Real Example — Express
+
+You write:
+
+@types/express
+
+## Installing Type Definitions
+```
+npm install -D @types/express
+```
+
+Now TS understands Express.
+
+
+## Why @types Exists
+
+Because many JS libraries were created BEFORE TypeScript became popular.
+
+So community created type definitions separately.
+
+---
+
+## Common @types Packages
+```
+@types/node
+@types/react
+@types/express
+@types/ws
+```
+
+## Without Declaration Files
+
+TS sees: any
+
+No autocomplete.
+No safety.
+
+## With Declaration Files
+
+You get:
+
+autocomplete
+parameter hints
+error checking
+intelligent suggestions
+
+
+## Simple Custom Declaration Example
+
+Suppose you import:
+
+import config from "./config.json";
+
+TS may complain.
+
+You can create:
+
+global.d.ts
+```
+declare module "*.json" {
+  const value: any;
+  export default value;
+}
+```
+
+This tells TS:
+
+Any .json import is valid
+
+
+Suppose library has NO types.
+
+You can manually declare.
+
+Example:
+```
+declare module "my-library" {
+  export function hello(name: string): void;
+}
+```
+Now TS understands that library.
+
+Important Keyword — declare
+
+This means:
+
+"This thing exists somewhere else."
+
+You are NOT implementing it.
+
+You are only describing it.
+
+Declaration files are:
+
+"Type blueprints for JavaScript code"
+
+They help TS understand external code.
