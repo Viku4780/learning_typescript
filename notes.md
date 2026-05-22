@@ -553,3 +553,60 @@ function handleChange(
   console.log(e.target.value);
 }
 ```
+
+
+## Utility Types
+### partial
+
+```
+type User = {
+  name: string;
+  age: number;
+};
+
+type PartialUser = Partial<User>;
+```
+Everything optional.
+
+
+## Enums
+
+Usually avoid enums nowadays.
+
+Prefer union literals.
+
+Instead of:
+```
+enum Role {
+  ADMIN,
+  USER
+}
+```
+
+Prefer:
+```
+type Role = "admin" | "user";
+```
+Cleaner JS output.
+
+
+## Common Professional Settings
+### Strict Professional Config
+
+```
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true
+  }
+}
+```
