@@ -610,3 +610,161 @@ Cleaner JS output.
   }
 }
 ```
+
+## Path Aliases
+
+This is one of the most useful professional TypeScript features.
+
+Without path aliases, imports become ugly.
+
+```
+import Button from "../../../../components/Button";
+```
+
+Problem:
+
+- hard to read
+- easy to break
+- painful in large projects
+- difficult when moving files
+
+So we create:
+
+## Alias
+
+Alias means:
+
+  a shortcut name for a path
+
+Like: @ = src folder
+
+Then: import Button from "@/components/Button";
+
+Much cleaner
+
+## Real Folder Structure
+```
+project/
+│
+├── src/
+│   ├── components/
+│   │   └── Button.ts
+│   │
+│   ├── pages/
+│   │   └── Home.ts
+│   │
+│   └── utils/
+```
+
+Suppose inside Home.ts:
+
+Without alias: import Button from "../components/Button";
+
+But imagine deeply nested folders:
+```
+import Button from "../../../../components/Button";
+```
+this becomes horrible
+
+
+## How Alias Works Internally
+
+TypeScript normally resolves imports like:
+```
+../
+./
+```
+
+But with aliases, we tell TypeScript:
+When you see @/
+it means src/
+
+### Configuration
+
+Inside: tsconfig.json
+
+Add:
+```
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"]
+    }
+  }
+}
+```
+
+### Understanding This Carefully
+
+## baseUrl
+```
+"baseUrl": "."
+```
+
+Means:
+
+  start path resolution from project root
+
+The dot means: current project directory
+
+---
+
+## paths
+```
+"paths": {
+  "@/*": ["src/*"]
+}
+```
+
+Means:
+```
+@/something
+=
+src/something
+```
+
+Example
+
+Import: import Button from "@/components/Button";
+
+TS converts mentally into: import Button from "src/components/Button";
+
+
+## Common Professional Aliases
+React/Vite
+```
+{
+  "paths": {
+    "@/*": ["src/*"]
+  }
+}
+```
+
+Backend Example
+```
+{
+  "paths": {
+    "@controllers/*": ["src/controllers/*"],
+    "@services/*": ["src/services/*"],
+    "@utils/*": ["src/utils/*"]
+  }
+}
+```
+
+Usage:
+
+import authService from "@services/authService";
+
+
+TypeScript only understands aliases during development.
+
+Node.js DOES NOT automatically understand them.
+
+So in backend apps:
+
+You may need tools like:
+
+tsconfig-paths
+tsx
+bundlers
