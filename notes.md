@@ -940,3 +940,288 @@ Declaration files are:
 "Type blueprints for JavaScript code"
 
 They help TS understand external code.
+
+
+## Utility Types
+Utility types help transform existing types.
+
+Instead of rewriting types repeatedly.
+
+The Problem
+
+Suppose:
+```
+type User = {
+  name: string;
+  age: number;
+  email: string;
+};
+```
+
+Now imagine:
+
+- update form
+- partial API update
+- preview card
+- admin version
+
+You DON'T want to rewrite types again and again.
+
+So TS gives utility types.
+
+### 1. Partial<T>
+
+Makes ALL properties optional.
+
+Normal Type
+```
+type User = {
+  name: string;
+  age: number;
+};
+```
+
+Normally:
+```
+const user: User = {
+  name: "Viku"
+};
+```
+ERROR:
+
+age missing
+
+Using Partial
+```
+type PartialUser = Partial<User>;
+```
+
+Equivalent to:
+```
+type PartialUser = {
+  name?: string;
+  age?: number;
+};
+```
+
+Now:
+```
+const user: PartialUser = {
+  name: "Viku"
+};
+```
+
+Works.
+
+
+
+Update API:
+```
+function updateUser(data: Partial<User>) {
+
+}
+```
+User may update:
+
+- only name
+- only age
+- only email
+
+
+Partial means:
+
+"make everything optional"
+
+### 2. Required<T>
+
+Opposite of Partial.
+
+Makes all fields required.
+
+Example
+```
+type User = {
+  name?: string;
+  age?: number;
+};
+```
+Now:
+```
+type FullUser = Required<User>;
+```
+
+Becomes:
+```
+{
+  name: string;
+  age: number;
+}
+```
+
+Required means:
+
+"make everything mandatory"
+
+### 3. Pick<T, K>
+
+Pick only certain properties.
+
+Example
+```
+type User = {
+  name: string;
+  age: number;
+  email: string;
+};
+```
+
+Now:
+```
+type UserPreview = Pick<User, "name" | "email">;
+```
+
+Result:
+```
+{
+  name: string;
+  email: string;
+}
+```
+
+
+Frontend card:
+
+You only need:
+
+- name
+- image
+- id
+
+Not full database object.
+
+
+Pick means:
+
+"select only these fields"
+
+### 4. Omit<T, K>
+
+Opposite of Pick.
+
+Removes fields.
+
+Example
+```
+type UserWithoutPassword =
+  Omit<User, "password">;
+  ```
+Real Usage
+
+Never send password to frontend.
+
+Omit means:
+
+"remove these fields"
+
+### 5. Record<K, T>
+
+Creates object types dynamically.
+
+Example
+```
+type Users = Record<string, number>;
+```
+
+Equivalent to:
+```
+{
+  [key: string]: number;
+}
+```
+
+Example Usage
+```
+const scores: Record<string, number> = {
+  viku: 100,
+  rahul: 90
+};
+```
+Real World Usage
+
+Dictionaries/maps.
+
+### 6. Readonly<T>
+
+Prevents modification.
+
+Example
+```
+type User = {
+  name: string;
+};
+
+type ReadonlyUser = Readonly<User>;
+```
+
+Equivalent:
+```
+{
+  readonly name: string;
+}
+```
+
+Now:
+```
+user.name = "new";
+```
+
+ERROR.
+
+Real Usage
+
+Immutable state.
+
+Utility Types Save HUGE Time
+
+Without utility types:
+
+You constantly rewrite types.
+
+With them:
+
+You transform types instantly.
+
+Real Professional Example
+
+Backend:
+```
+type User = {
+  id: string;
+  name: string;
+  password: string;
+  email: string;
+};
+```
+
+Frontend response:
+```
+type SafeUser =
+  Omit<User, "password">;
+```
+
+Update API:
+```
+type UpdateUser =
+  Partial<SafeUser>;
+```
+
+Admin preview:
+```
+type UserPreview =
+  Pick<User, "id" | "name">;
+```
+
+See the power?
+
+One base type.
+Many transformed versions.
