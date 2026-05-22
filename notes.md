@@ -434,3 +434,122 @@ type ID = string | number;               // Union type
 type Point = [number, number];           // Tuple
 type Status = "success" | "error" | "idle"; // Literal union
 ```
+
+## Generics
+Generics are variables for types. They allow you to write reusable, flexible code that works with multiple data types while still maintaining strict type safety.
+
+### The problem generics solve
+Imagine you want a function that takes a value and returns an array containing that value. Without generics, you have two bad options:
+
+1. Duplicate the code for every type (e.g., makeStringArray, makeNumberArray)
+
+2. Use any, which completely disables TypeScript's safety features:
+
+```
+function makeArrayWithAny(item: any): any[] {
+  return [item];
+}
+
+const arr = makeArrayWithAny("hello"); 
+// TypeScript thinks 'arr' is any[], so it won't stop you from doing this:
+arr[0].toUpperCase(); 
+
+const numArr = makeArrayWithAny(42);
+numArr[0].toUpperCase(); // ❌ Crash! Numbers don't have toUpperCase(), but TS allowed it.
+```
+
+### The Solution: Using a Generic (<T>)
+Instead of locking the type down or using any, you use a placeholder variable, usually called T (short for Type). You place it inside angle brackets < >.
+
+```
+function makeArray<T>(item: T): T[] {
+  return [item];
+}
+
+// 1. Explicitly passing the type
+const stringArray = makeArray<string>("hello"); // Type is string[]
+
+// 2. TypeScript automatically infers the type (Most common)
+const numArray = makeArray(42); // TypeScript automatically knows this is number[]
+
+numArray[0].toUpperCase(); // ❌ TypeScript catches this error immediately before your code runs!
+```
+
+### Where to Use Generics
+Generics are not just for functions. They are used everywhere in TypeScript.
+
+#### 1. In Interfaces and Types
+You can make your data structures flexible.
+
+```
+interface ApiResponse<DataSlot> {
+  status: number;
+  errors: string[];
+  data: DataSlot; // This can change depending on the API call
+}
+
+// Usage for a User response
+type UserResponse = ApiResponse<{ name: string; age: number }>;
+
+// Usage for a Product response
+type ProductResponse = ApiResponse<{ title: string; price: number }>;
+```
+
+#### 2. Constraints (Limiting the Generic)
+Sometimes T is too flexible. You can use the extends keyword to force the generic to have certain properties.
+
+```
+interface HasLength {
+  length: number;
+}
+
+// T can be anything, as long as it has a .length property (like strings or arrays)
+function logLength<T extends HasLength>(item: T): void {
+  console.log(item.length);
+}
+
+logLength("hello"); // ✅ Works (strings have length)
+logLength([1, 2]);  // ✅ Works (arrays have length)
+logLength(123);     // ❌ Error: Numbers do not have a length property
+```
+
+
+## typescript with react
+create react ts project
+
+react ts config
+usually already configured
+
+### React Component
+```
+type Props = {
+  name: string;
+};
+
+function UserCard({ name }: Props) {
+  return <h1>{name}</h1>;
+}
+```
+
+### useState Types
+```
+const [count, setCount] = useState<number>(0);
+```
+
+### Event Types
+```
+function handleClick(
+  e: React.MouseEvent<HTMLButtonElement>
+) {
+  console.log(e);
+}
+```
+
+### Form Input Type
+```
+function handleChange(
+  e: React.ChangeEvent<HTMLInputElement>
+) {
+  console.log(e.target.value);
+}
+```
