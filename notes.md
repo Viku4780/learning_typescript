@@ -37,6 +37,7 @@ Then outputs JS.
 
 Flow:
 
+```
 TypeScript Code
        ↓
 TypeScript Compiler (tsc)
@@ -48,7 +49,7 @@ Remove Types
 Generate JavaScript
        ↓
 Node.js / Browser executes JS
-
+```
 
 ## PART 2 — Installing TypeScript
 Global Install
