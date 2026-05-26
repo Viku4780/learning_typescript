@@ -29,9 +29,9 @@ const age: number = 20;
 
 TypeScript Compiler (tsc) checks:
 
-Is age actually number?
-Are types correct?
-Any invalid operations?
+- Is age actually number?
+- Are types correct?
+- Any invalid operations?
 
 Then outputs JS.
 
@@ -92,14 +92,14 @@ This is the HEART of TypeScript projects.
 
 This file controls:
 
-compilation
-strictness
-module system
-output folder
-aliases
-JSX support
-target JS version
-path resolution
+- compilation
+- strictness
+- module system
+- output folder
+- aliases
+- JSX support
+- target JS version
+- path resolution
 
 Example: 
 
@@ -126,9 +126,7 @@ Example:
 
 Defines: Which JavaScript version should TS generate?
 
-
 Example:
-
 TS:
 
 ```
@@ -634,8 +632,7 @@ So we create:
 ## Alias
 
 Alias means:
-
-  a shortcut name for a path
+-  a shortcut name for a path
 
 Like: @ = src folder
 
@@ -704,8 +701,7 @@ Add:
 ```
 
 Means:
-
-  start path resolution from project root
+ - start path resolution from project root
 
 The dot means: current project directory
 
@@ -765,10 +761,9 @@ Node.js DOES NOT automatically understand them.
 So in backend apps:
 
 You may need tools like:
-
-tsconfig-paths
-tsx
-bundlers
+- tsconfig-paths
+- tsx
+- bundlers
 
 
 ## Declaration Files (.d.ts)
@@ -776,7 +771,6 @@ bundlers
 ### The Core Problem
 
 TypeScript needs to know:
-
 - function shapes
 - parameter types
 - return types
@@ -1011,9 +1005,7 @@ const user: PartialUser = {
   name: "Viku"
 };
 ```
-
 Works.
-
 
 
 Update API:
@@ -1030,7 +1022,6 @@ User may update:
 
 
 Partial means:
-
 "make everything optional"
 
 ### 2. Required<T>
@@ -1099,7 +1090,6 @@ You only need:
 - id
 
 Not full database object.
-
 
 Pick means:
 
